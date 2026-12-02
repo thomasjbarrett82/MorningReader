@@ -11,10 +11,19 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="css/options.css" />
+    <script src="scripts/theme.js"></script>
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-    <div class="header">
+    <div class="header position-relative">
+      <button
+        type="button"
+        class="btn btn-outline-secondary position-absolute top-0 end-0 m-3"
+        id="themeToggle"
+        title="Switch theme"
+        aria-label="Switch theme">
+        <i id="themeToggleIcon" class="bi-moon-stars"></i>
+      </button>
       <div class="container text-center">
         <div class="row">
           <h1>

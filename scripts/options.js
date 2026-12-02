@@ -36,6 +36,10 @@ async function AddOptionsListeners() {
 
   // buttons
   document
+    .getElementById("themeToggle")
+    .addEventListener("click", () => ToggleTheme());
+
+  document
     .getElementById("addLink")
     .addEventListener("click", async () => ShowLinkModal(-1));
 
@@ -536,6 +540,7 @@ function AddItemToLinksList(linksListElement, index, url) {
 
 /**************************************************** on load */
 window.onload = function () {
+  ApplyTheme(document.documentElement.getAttribute("data-bs-theme"));
   AddOptionsListeners();
 
   chrome.storage.sync.get(async (items) => LoadDataFromStorage(items));

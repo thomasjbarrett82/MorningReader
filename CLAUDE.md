@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Morning Reader — a Chrome extension (Manifest V3) that opens a user-defined list of websites as tabs, filtered by day of week. Plain vanilla JavaScript with no build step, no package.json, no tests, and no framework; Bootstrap is vendored directly in `css/` and `scripts/`.
+Morning Reader — a Chrome extension (Manifest V3) that opens a user-defined list of websites as tabs, filtered by day of week. Plain vanilla JavaScript with no build step, no package.json, no tests, and no framework; Bootstrap 5.3.9 is vendored directly in `css/` and `scripts/`. Dark mode uses Bootstrap's built-in color modes (`data-bs-theme` on `<html>`, set by `scripts/theme.js`); custom CSS in `options.css` should use Bootstrap's `--bs-*` color variables rather than hard-coded colors so it follows the theme.
 
 ## Commands
 
@@ -23,7 +23,7 @@ Two independent contexts that communicate only through `chrome.storage.sync`:
 ### Data model (chrome.storage.sync keys)
 
 - `readerLinks`: array of `{ days, url }`. `days` is a 7-character "0"/"1" string indexed Sunday-first, matching `Date.getDay()` (e.g. `"0101010"` = Mon/Wed/Fri).
-- `optionsSelectLocation` (`"existing"` | `"new"`), `optionsSelectOrder` (`"list"` | `"random"`), `optionsOpenOnStartup` (boolean).
+- `optionsSelectLocation` (`"existing"` | `"new"`), `optionsSelectOrder` (`"list"` | `"random"`), `optionsOpenOnStartup` (boolean), `optionsTheme` (`"light"` | `"dark"`; unset = follow OS preference). The theme is also cached in the options page's `localStorage` by `scripts/theme.js` so it applies before first paint.
 
 The 8 KB sync-storage item limit is enforced by checking the serialized size before saving, duplicated in both `options.js` (`SaveLinkModal`) and `background.js` (`onClickContextHandler`) — keep the two checks consistent if you change one.
 

@@ -10,7 +10,7 @@
 .drag-handle {
   display: inline-block;
   cursor: grab;
-  color: #6c757d;
+  color: var(--bs-secondary-color);
   margin-right: 10px;
   vertical-align: middle;
   user-select: none;
@@ -24,7 +24,7 @@
 }
 
 .drag-handle:hover {
-  color: #495057;
+  color: var(--bs-emphasis-color);
 }
 
 .drag-handle i {
@@ -50,14 +50,14 @@
 
 /* Visual feedback when hovering over a drop target */
 .list-group-item.drag-over {
-  border: 2px dashed #0d6efd;
-  background-color: #e7f1ff;
+  border: 2px dashed var(--bs-primary);
+  background-color: var(--bs-primary-bg-subtle);
   transform: scale(1.02);
 }
 
 /* Add some visual feedback on hover */
 .list-group-item[draggable="true"]:hover {
-  background-color: #f8f9fa;
+  background-color: var(--bs-tertiary-bg);
 }
 
 /* Touch device support */
@@ -82,13 +82,13 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #0d6efd; /* Bootstrap link blue */
+  color: var(--bs-link-color);
   text-decoration: none;
   margin: 0;
   max-width: 100%;
 }
 
 .link-label:hover {
-  color: #0a58ca; /* Bootstrap link hover blue */
+  color: var(--bs-link-hover-color);
   text-decoration: underline;
 }

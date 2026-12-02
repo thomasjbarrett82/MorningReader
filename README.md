@@ -15,6 +15,7 @@ Easy way to load up your morning reading websites. Synchronizes with your browse
 - Import websites from existing browser bookmarks.
 - Export list to a file.
 - Import list from a file.
+- Light and dark mode for the options page.
 
 ## History
 
@@ -41,3 +42,8 @@ Easy way to load up your morning reading websites. Synchronizes with your browse
 
 - fixed issue with reversed tab order opening
 - added claude.md
+
+2026-12-01 v1.2.0
+
+- updated Bootstrap to v5.3.9
+- added light and dark mode for the options page
